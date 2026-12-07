@@ -1,22 +1,20 @@
 # YOLOv8-L: Evaluation and Error Analysis
 
-This document presents a detailed evaluation of YOLOv8-L, the selected model from the comparative road damage detection experiments. It focuses on quantitative performance, successful detection cases, failure analysis, and limitations observed during evaluation.
+This document presents a detailed evaluation of YOLOv8-L, one of three models compared in the road damage detection experiments. RT-DETR-L scored highest overall (see the [README](./README.md)). It focuses on quantitative performance, successful detection cases, failure analysis, and limitations observed during evaluation.
 
 The analysis is based on predictions generated through a custom inference pipeline and evaluated using an independently implemented evaluation pipeline.
 
 ---
 
-## 1. Selected Model: YOLOv8-L
+## 1. Analysed Model: YOLOv8-L
 
-YOLOv8-L was selected as the preferred architecture after comparing three object detection models:
+Three object detection models were compared:
 
 - YOLOv8-S
 - YOLOv8-L
 - RT-DETR-L
 
-The selection was based on comparative evaluation of detection performance, considering precision, recall, F1-score, localization quality, and prediction errors.
-
-The objective of this analysis is to understand not only how well the selected model performs but also where it fails and what factors contribute to those failures.
+The objective of this analysis is to understand not only how well YOLOv8-L performs but also where it fails and what factors contribute to those failures.
 
 ---
 
@@ -90,7 +88,7 @@ The evaluation also considers class-wise performance to identify categories wher
 
 ### Overall Dataset Performance
 
-The following table summarizes the performance of the selected YOLOv8-L model on the test dataset.
+The following table summarizes the performance of YOLOv8-L on the test dataset.
 
 <img width="221" height="218" alt="image" src="https://github.com/user-attachments/assets/1aa3ab0f-9d44-4be8-80ad-4b3b21d6681d" />
 
@@ -117,7 +115,7 @@ The following examples illustrate successful detections and important failure ca
 
 ### 4.1 Successful Detection Cases
 
-The selected model successfully identifies and localizes several road damage patterns.
+YOLOv8-L successfully identifies and localizes several road damage patterns.
 
 ![YOLOv8-L Best Detection Cases](./assets/YOLO_l_bestcases.png)
 
@@ -203,7 +201,7 @@ This highlights the importance of considering annotation quality when interpreti
 
 The combined quantitative and qualitative analysis provides several important observations:
 
-1. **Overall model selection:** YOLOv8-L was selected as the preferred model based on the comparative evaluation of all three architectures.
+1. **Model comparison:** RT-DETR-L scored highest overall, while YOLOv8-L was slightly ahead on potholes.
 2. **Detection capability:** The model successfully identifies and localizes various road damage patterns.
 3. **Pothole recall:** Missed pothole instances indicate scope for improving detection sensitivity.
 4. **False-positive predictions:** Environmental patterns and visually similar road textures contribute to incorrect detections.
@@ -223,13 +221,13 @@ Despite the observed detection capabilities, several limitations remain:
 - Dependence on the quality and consistency of dataset annotations.
 - Potential limitations in generalization to unseen road environments.
 
-The selected model should therefore be considered an experimental road damage detection system rather than a production-validated solution.
+YOLOv8-L should therefore be considered an experimental road damage detection system rather than a production-validated solution.
 
 ---
 
 ## 7. Future Improvements
 
-Potential directions for improving the selected model include:
+Potential directions for improving YOLOv8-L include:
 
 | Area | Proposed Improvement |
 |---|---|
@@ -254,7 +252,7 @@ This separation allows the project-specific inference pipeline and the reusable 
 
 ## 8. Conclusion
 
-YOLOv8-L was selected as the preferred model after a comparative study involving YOLOv8-S, YOLOv8-L, and RT-DETR-L.
+In a comparative study of YOLOv8-S, YOLOv8-L, and RT-DETR-L, RT-DETR-L performed best overall.
 
 Beyond model training, this project involved developing an independent inference and evaluation workflow to analyze object detection performance at both dataset and class levels.
 
