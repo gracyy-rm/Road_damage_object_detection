@@ -48,7 +48,7 @@ The project follows a complete object detection workflow:
 | Source code and evaluation library | [`src/`](./src/) |
 | Evaluation notebooks | [`notebooks/`](./notebooks/) |
 | Dataset analysis graphs | [`graphs/`](./graphs/) |
-| Detailed evaluation report | [`EVALUATION_AND_ANALYSIS.md`](./EVALUATION_AND_ANALYSIS.md) |
+| YOLOv8-L error analysis | [`YOLOV8L_EVALUATION_AND_ERROR_ANALYSIS.md`](./YOLOV8L_EVALUATION_AND_ERROR_ANALYSIS.md) |
 
 ---
 
@@ -112,10 +112,15 @@ The evaluation process includes:
 
 ### Overall Dataset Evaluation
 
-The following table compares all three architectures using the same evaluation methodology.
+Each model is shown at the confidence threshold that gave its best F1 (tested from 0.1 to 0.9). Results are on 5,758 test images with 9,675 labelled objects, using IoS@0.5 matching.
 
-<img width="438" height="218" alt="image" src="https://github.com/user-attachments/assets/2158469b-ef08-4860-99d1-6f785e13d92b" />
+| Model | Confidence | Precision | Recall | F1 | mAP50 | mAP50-95 |
+|---|---:|---:|---:|---:|---:|---:|
+| YOLOv8-S | 0.2 | 0.702 | 0.700 | 0.701 | 0.692 | 0.623 |
+| YOLOv8-L | 0.2 | 0.699 | 0.708 | 0.703 | 0.696 | 0.630 |
+| **RT-DETR-L** | 0.5 | **0.738** | 0.702 | **0.720** | **0.759** | **0.684** |
 
+These scores use IoS-based matching, so they are not directly comparable with IoU-based benchmarks. Confidence thresholds were chosen on the same test images.
 
 ---
 
@@ -123,21 +128,28 @@ The following table compares all three architectures using the same evaluation m
 
 ### Model Selection
 
-Based on the comparative evaluation, **YOLOv8-L was selected as the preferred model** for this project.
+**RT-DETR-L performed best** and is the preferred model. It has the highest F1, precision and mAP, with recall close to YOLOv8-L.
 
-The selection considers the overall detection performance, balancing precision, recall, F1-score, and bounding box localization quality.
-<img width="708" height="162" alt="image" src="https://github.com/user-attachments/assets/b2d74439-7fff-4c3d-a77e-c05f66debeaa" />
+The confidence threshold matters: RT-DETR-L scores 0.688 F1 at 0.4 and 0.720 at 0.5.
 
+### Class-wise F1
+
+| Class | YOLOv8-S | YOLOv8-L | RT-DETR-L |
+|---|---:|---:|---:|
+| Longitudinal Crack | 0.683 | 0.690 | **0.712** |
+| Transverse Crack | 0.667 | 0.667 | **0.685** |
+| Alligator Crack | **0.760** | 0.753 | 0.759 |
+| Other Corruption | 0.753 | 0.748 | **0.770** |
+| Pothole | 0.635 | **0.658** | 0.651 |
 
 ### Comparative Observations
 
-- **YOLOv8-S:** Provides a smaller architecture for comparison against the larger models.
-- **YOLOv8-L:** Offers the preferred overall performance based on the project's evaluation.
-- **RT-DETR-L:** Provides an alternative transformer-based detection architecture, with different precision-recall trade-offs.
+- **RT-DETR-L:** Best overall, leading on longitudinal cracks, transverse cracks and other corruption.
+- **YOLOv8-L:** Slightly ahead on potholes.
+- **YOLOv8-S:** Close to YOLOv8-L overall despite being much smaller.
+- **Potholes** are the hardest class for all three models.
 
-The comparison also highlights the importance of considering false positives and false negatives rather than relying on a single evaluation metric.
-
-For detailed class-wise results, error analysis, and model-specific observations, refer to [`EVALUATION_AND_ANALYSIS.md`](./EVALUATION_AND_ANALYSIS.md).
+For error analysis with visual examples, see the [YOLOv8-L report](./YOLOV8L_EVALUATION_AND_ERROR_ANALYSIS.md).
 
 ---
 
@@ -149,7 +161,7 @@ Road_damage_object_detection/
 ├── assets/
 │   ├── Pothole_low_recall_fn.png
 │   ├── YOLO_l_bestcases.png
-│   ├── annotationn_onconsistencies.png
+│   ├── annotation_inconsistencies.png
 │   └── high_fp_model_over_pred.png
 │
 ├── graphs/
@@ -179,9 +191,7 @@ Road_damage_object_detection/
 
 ## 6. YOLOv8-L: Evaluation and Error Analysis
 
-YOLOv8-L was selected as the preferred model following comparative evaluation of YOLOv8-S, YOLOv8-L, and RT-DETR-L.
-
-A separate report provides an in-depth analysis of the selected model, including quantitative evaluation, class-wise performance, successful detections, false positives, false negatives, and dataset annotation inconsistencies.
+The detailed error analysis was carried out on YOLOv8-L. It covers quantitative evaluation, class-wise performance, successful detections, false positives, false negatives, and dataset annotation inconsistencies.
 
 **[Read YOLOv8-L Evaluation and Error Analysis](./YOLOV8L_EVALUATION_AND_ERROR_ANALYSIS.md)**
 ---
